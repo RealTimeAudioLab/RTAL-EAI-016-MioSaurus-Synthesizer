@@ -1,0 +1,10 @@
+digraph G {
+ graph [rankdir=TB,bgcolor="#FFFFFF",pad=.15,nodesep=.35,ranksep=.28,labelloc=t,label="MIOSAURUS  |  V1.0.0 AUDIO SIGNAL FLOW",fontname="DejaVu Sans Bold",fontsize=20];
+ node [shape=box,style="rounded,filled",fillcolor="#E9F4F4",color="#397681",fontname="DejaVu Sans",fontsize=13,margin=".16,.09"];
+ edge [color="#476572",fontname="DejaVu Sans",fontsize=11,arrowsize=.7];
+ osc [label="OSC1 / OSC2 / SUB  →  Headroom mix  →  4-stage resonant filter"]; dry [label="Amp envelope × velocity × MASTER  →  DRY mono",fillcolor="#D1EBE8"]; flg [label="Stereo flanger
+VOL × 0.675"]; dly [label="Ping-pong delay
+VOL × 0.65"]; rev [label="4-line stereo reverb
+VOL × 0.5625"]; direct [label="Dry L/R",fillcolor="#D1EBE8"]; sum [label="L/R sum → Soft clip → 32 kHz stereo I²S → External DAC",fillcolor="#D1EBE8"];
+ osc->dry; dry->direct->sum; dry->flg->sum; dry->dly->sum; dry->rev->sum; {rank=same; direct; flg; dly; rev;} dly->rev [label="0.18 × (L+R)",color="#B56524",fontcolor="#984B1A",constraint=false];
+ }

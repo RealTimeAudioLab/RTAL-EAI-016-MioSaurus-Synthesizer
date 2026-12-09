@@ -1,0 +1,57 @@
+﻿Bank,CC,Parameter,Stored range / options,Default,Notes
+B0,7,VOL,0 … 1,0.7,Normalized CC 0–127 to stored range
+B0,14,PB RNG,0 … 12,2,Normalized CC 0–127 to stored range
+B0,20,LFO SYNC,0 … 1,0,CC 0–63 first state; 64–127 second
+B0,22,OSC1 MORPH,0 … 1,0,SAW to SQR
+B0,23,OSC1 PW,0.05 … 0.95,0.5,Normalized CC 0–127 to stored range
+B0,24,LFO DIV,0 … 1,0.3,index floor((CC/127)×10.999)
+B0,26,OSC2 MORPH,0 … 1,0,SAW to SQR
+B0,27,OSC2 PW,0.05 … 0.95,0.5,Normalized CC 0–127 to stored range
+B0,28,LFO RATE,0 … 1,0.15,Nominal 0.05–12 Hz; see known issues
+B0,29,LFO CTF,-1 … 1,0,Normalized CC 0–127 to stored range
+B0,30,OSC1 PWM,0 … 1,0,Normalized CC 0–127 to stored range
+B0,31,OSC2 PWM,0 … 1,0,Normalized CC 0–127 to stored range
+B0,52,SUB LVL,0 … 1,0.35,Normalized CC 0–127 to stored range
+B0,75,A SUS,0 … 1,0.8,Normalized CC 0–127 to stored range
+B0,76,A REL,0.001 … 3,0.18,Normalized CC 0–127 to stored range
+B0,77,DETUNE,-12 … 12,-0.08,Semitones; 46–54% maps to zero
+B0,78,GLIDE,0 … 1,0,OFF or nominal 3 ms–3 s; stored 0–1
+B0,86,VEL FILT,0 … 1,0.4,Normalized CC 0–127 to stored range
+B0,89,OSC1 LVL,0 … 1,0.85,Normalized CC 0–127 to stored range
+B0,90,OSC2 LVL,0 … 1,0.8,Normalized CC 0–127 to stored range
+B0,102,CUTOFF,0 … 1,0.5,Normalized CC 0–127 to stored range
+B0,103,RESO,0 … 1,0.14,Normalized CC 0–127 to stored range
+B0,105,DRIVE,0.5 … 4,1,Normalized CC 0–127 to stored range
+B0,106,F ENV,-1 … 1,0.55,Normalized CC 0–127 to stored range
+B0,109,F ATT,0.001 … 3,0.002,Normalized CC 0–127 to stored range
+B0,110,F DEC,0.001 … 3,0.16,Normalized CC 0–127 to stored range
+B0,111,F SUS,0 … 1,0,Normalized CC 0–127 to stored range
+B0,112,F REL,0.001 … 3,0.18,Normalized CC 0–127 to stored range
+B0,115,KEYTRK,0 … 1,0.35,Normalized CC 0–127 to stored range
+B0,118,A ATT,0.001 … 2,0.01,Normalized CC 0–127 to stored range
+B0,119,A DEC,0.001 … 3,0.2,Normalized CC 0–127 to stored range
+B1,20,FLG POL,0 … 1,0,CC 0–63 first state; 64–127 second
+B1,22,FLG FB,0 … 0.85,0.12,Normalized CC 0–127 to stored range
+B1,23,FLG MAN,0 … 1,0.22,Normalized CC 0–127 to stored range
+B1,28,FLG VOL,0 … 1,0,Normalized CC 0–127 to stored range
+B1,29,FLG DEPTH,0 … 1,0.35,Normalized CC 0–127 to stored range
+B1,30,FLG WID,0 … 1,0.25,Normalized CC 0–127 to stored range
+B1,52,FLG RATE,0 … 1,0.18,Normalized CC 0–127 to stored range
+B1,75,REV DECAY,0 … 1,0.42,Normalized CC 0–127 to stored range
+B1,76,REV DAMP,0 … 1,0.5,Normalized CC 0–127 to stored range
+B1,77,VEL AMT,0–1,0.65,Learn target
+B1,78,AT AMT,0–1,0.5,Learn target
+B1,86,VEL CURVE,SOFT / MID / HARD,MID,0–42 / 43–84 / 85–127
+B1,89,VEL DST,OFF / F ENV / CUTOFF / DRIVE / PW1 / PW2,F ENV,Six options; index floor(CC×6/128)
+B1,90,AT DST,OFF / CUTOFF / RESO / LFO FLT / DRIVE / PW1 / PW2,CUTOFF,Seven options; index floor(CC×7/128)
+B1,102,LEGATO,OFF / ON,OFF,CC 0–63 first state; 64–127 second
+B1,103,PRIORITY,LAST / LOW / HIGH,LAST,0–42 / 43–84 / 85–127
+B1,105,PARA MODE,MONO / PARA2,MONO,CC 0–63 first state; 64–127 second
+B1,106,DLY VOL,0 … 1,0.15,Normalized CC 0–127 to stored range
+B1,109,DLY FB,0 … 0.95,0.35,Normalized CC 0–127 to stored range
+B1,110,DLY SYNC,0 … 1,1,CC 0–63 first state; 64–127 second
+B1,111,DLY DIV,0 … 1,0.4,index floor((CC/127)×10.999)
+B1,112,DLY TIME,0 … 1,0.25,Normalized CC 0–127 to stored range
+B1,115,DLY DAMP,0 … 1,0.45,Normalized CC 0–127 to stored range
+B1,118,REV VOL,0 … 1,0,Normalized CC 0–127 to stored range
+B1,119,REV SIZE,0 … 1,0.45,Normalized CC 0–127 to stored range
