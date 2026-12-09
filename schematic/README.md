@@ -1,0 +1,3 @@
+# Hardware schematic
+
+[Schaltplan_MioSaurus_V1.0.1.pdf](Schaltplan_MioSaurus_V1.0.1.pdf) is the supplied hardware document revision, not a firmware version. It is retained unchanged. I²S DAC and DIN input are the relevant external interfaces. PCM1808 ADC is not used by V1.0.0; MIDI TX is initialized but active output is not implemented. Verify the optocoupler input circuit, supply and signal timing for the actual components before reproducing it. The drawing alone does not establish electrical compliance. The GPIO5 reset modification is enabled by default; refer to the [hardware section](../README.md) and actual PCB revision. No electrical measurement was performed in this repository audit.

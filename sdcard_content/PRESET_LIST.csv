@@ -1,0 +1,129 @@
+Slot,Name,Category,Mode,Legato,Priority,Description,Glide_normalized,Reverb_VOL,Format,CRC32
+P000,DEEP FOUNDATION,Deep / Sub,MONO,OFF,LAST,Low-frequency foundation basses.,0,0,2,84CBCC22
+P001,PURE SUB,Deep / Sub,MONO,OFF,LOW,Low-frequency foundation basses.,0,0,2,6F8581A3
+P002,DARK FLOOR,Deep / Sub,MONO,OFF,LOW,Low-frequency foundation basses.,0,0,2,D56AC482
+P003,ROUND LOW,Deep / Sub,MONO,OFF,LAST,Low-frequency foundation basses.,0,0,2,02102480
+P004,SOLID SAW,Deep / Sub,MONO,OFF,LAST,Low-frequency foundation basses.,0,0,2,0EDB2535
+P005,DUAL WEIGHT,Deep / Sub,MONO,OFF,LAST,Low-frequency foundation basses.,0,0,2,1482909B
+P006,FAT LOW,Deep / Sub,MONO,OFF,LAST,Low-frequency foundation basses.,0,0,2,A7A52A05
+P007,WARM FLOOR,Deep / Sub,MONO,OFF,LAST,Low-frequency foundation basses.,0,0,2,28D397A1
+P008,SUB PUNCH,Deep / Sub,MONO,OFF,LAST,Low-frequency foundation basses.,0,0,2,E7F4DB37
+P009,LOW VELVET,Deep / Sub,MONO,OFF,LAST,Low-frequency foundation basses.,0,0,2,B2DEE0EE
+P010,DARK DUAL,Deep / Sub,MONO,OFF,LAST,Low-frequency foundation basses.,0,0,2,273ACD40
+P011,BASS ROOT,Deep / Sub,MONO,OFF,LOW,Low-frequency foundation basses.,0,0,2,E74282F1
+P012,HEAVY ROUND,Deep / Sub,MONO,OFF,LAST,Low-frequency foundation basses.,0,0,2,1523F0C5
+P013,SUB GLIDE,Deep / Sub,MONO,ON,LAST,Low-frequency foundation basses.,0.38,0,2,206EB885
+P014,DEEP LEGATO,Deep / Sub,MONO,ON,LAST,Low-frequency foundation basses.,0.5,0,2,CAA7F624
+P015,FOUNDATION 2,Deep / Sub,MONO,OFF,LAST,Low-frequency foundation basses.,0,0,2,FC12C8CE
+P016,CLASSIC BASS,Classic Analog,MONO,OFF,LAST,Traditional dual-oscillator analog basses.,0,0,2,00BF6061
+P017,RUBBER BASS,Classic Analog,MONO,OFF,LAST,Traditional dual-oscillator analog basses.,0,0,2,6D6BB629
+P018,BRASS BASS,Classic Analog,MONO,OFF,LAST,Traditional dual-oscillator analog basses.,0,0,2,43BD9910
+P019,HOLLOW SQUARE,Classic Analog,MONO,OFF,LAST,Traditional dual-oscillator analog basses.,0,0,2,82A35116
+P020,ANALOG EDGE,Classic Analog,MONO,OFF,LAST,Traditional dual-oscillator analog basses.,0,0,2,573F611E
+P021,WARM DUAL,Classic Analog,MONO,OFF,LAST,Traditional dual-oscillator analog basses.,0,0,2,433C5CCD
+P022,VINTAGE PULSE,Classic Analog,MONO,OFF,LAST,Traditional dual-oscillator analog basses.,0,0,2,EABFB7AD
+P023,ROUND SAW,Classic Analog,MONO,OFF,LAST,Traditional dual-oscillator analog basses.,0,0,2,37A7B4AE
+P024,SOFT BRASS,Classic Analog,MONO,OFF,LAST,Traditional dual-oscillator analog basses.,0,0,2,9579C545
+P025,TIGHT ANALOG,Classic Analog,MONO,OFF,LAST,Traditional dual-oscillator analog basses.,0,0,2,158C4768
+P026,DETUNED BASS,Classic Analog,MONO,OFF,LAST,Traditional dual-oscillator analog basses.,0,0,2,94C43E51
+P027,WOOD BASS,Classic Analog,MONO,OFF,LAST,Traditional dual-oscillator analog basses.,0,0,2,A7CA485F
+P028,OPEN ANALOG,Classic Analog,MONO,OFF,LAST,Traditional dual-oscillator analog basses.,0,0,2,53948A7D
+P029,DARK BRASS,Classic Analog,MONO,OFF,LAST,Traditional dual-oscillator analog basses.,0,0,2,48958B2A
+P030,FUNK BASS,Classic Analog,MONO,OFF,LAST,Traditional dual-oscillator analog basses.,0,0,2,F38A3CF9
+P031,CLASSIC LEGATO,Classic Analog,MONO,ON,LAST,Traditional dual-oscillator analog basses.,0.42,0,2,37ED733E
+P032,ACID SOFT,Acid / Resonant,MONO,OFF,LAST,High-resonance animated filter basses.,0,0,2,5742BCAB
+P033,ACID PEAK,Acid / Resonant,MONO,OFF,LAST,High-resonance animated filter basses.,0,0,2,7D294D2F
+P034,ACID SNAP,Acid / Resonant,MONO,OFF,LAST,High-resonance animated filter basses.,0,0,2,2BB808F9
+P035,RESO BITE,Acid / Resonant,MONO,OFF,LAST,High-resonance animated filter basses.,0,0,2,2920B626
+P036,FILTER SCREAM,Acid / Resonant,MONO,OFF,LAST,High-resonance animated filter basses.,0,0,2,AA5C4890
+P037,ACID DARK,Acid / Resonant,MONO,OFF,LAST,High-resonance animated filter basses.,0,0,2,96D7768E
+P038,PEAK PULSE,Acid / Resonant,MONO,OFF,LAST,High-resonance animated filter basses.,0,0,2,CBE330A3
+P039,SQUELCH BASS,Acid / Resonant,MONO,OFF,LAST,High-resonance animated filter basses.,0,0,2,700431EC
+P040,ACID DRIVE,Acid / Resonant,MONO,OFF,LAST,High-resonance animated filter basses.,0,0,2,181657F0
+P041,RESONANT PLUCK,Acid / Resonant,MONO,OFF,LAST,High-resonance animated filter basses.,0,0,2,32312663
+P042,NEG ENV ACID,Acid / Resonant,MONO,OFF,LAST,High-resonance animated filter basses.,0,0,2,0274F75A
+P043,ACID GLIDE,Acid / Resonant,MONO,ON,LAST,High-resonance animated filter basses.,0.58,0,2,E6384491
+P044,KEYTRACK RESO,Acid / Resonant,MONO,OFF,LAST,High-resonance animated filter basses.,0,0,2,FEF89BDA
+P045,ACID HARD,Acid / Resonant,MONO,OFF,LAST,High-resonance animated filter basses.,0,0,2,0FDB8679
+P046,PEAK LEGATO,Acid / Resonant,MONO,ON,LAST,High-resonance animated filter basses.,0.66,0,2,3C266245
+P047,ACID MOTION,Acid / Resonant,MONO,OFF,LAST,High-resonance animated filter basses.,0,0,2,3B70ADF6
+P048,PWM SLOW,PWM / Motion,MONO,OFF,LAST,Pulse-width and LFO movement basses.,0,0,2,BBFBCB4C
+P049,PWM WIDE,PWM / Motion,MONO,OFF,LAST,Pulse-width and LFO movement basses.,0,0,2,E570ECD1
+P050,TWIN PWM,PWM / Motion,MONO,OFF,LAST,Pulse-width and LFO movement basses.,0,0,2,074A12A0
+P051,SQUARE MOTION,PWM / Motion,MONO,OFF,LAST,Pulse-width and LFO movement basses.,0,0,2,07A71280
+P052,LFO WAH,PWM / Motion,MONO,OFF,LAST,Pulse-width and LFO movement basses.,0,0,2,B78BC33B
+P053,PWM DARK,PWM / Motion,MONO,OFF,LAST,Pulse-width and LFO movement basses.,0,0,2,BF133CD9
+P054,PWM BRIGHT,PWM / Motion,MONO,OFF,LAST,Pulse-width and LFO movement basses.,0,0,2,EFB65D5F
+P055,PULSE DRIFT,PWM / Motion,MONO,OFF,LAST,Pulse-width and LFO movement basses.,0,0,2,CE0104F8
+P056,MOTION BASS,PWM / Motion,MONO,OFF,LAST,Pulse-width and LFO movement basses.,0,0,2,5264A08F
+P057,PWM RESO,PWM / Motion,MONO,OFF,LAST,Pulse-width and LFO movement basses.,0,0,2,4118748B
+P058,SLOW SWEEP,PWM / Motion,MONO,OFF,LAST,Pulse-width and LFO movement basses.,0,0,2,C74D05FC
+P059,FAST SWEEP,PWM / Motion,MONO,OFF,LAST,Pulse-width and LFO movement basses.,0,0,2,A890D1C6
+P060,AT PWM,PWM / Motion,MONO,OFF,LAST,Pulse-width and LFO movement basses.,0,0,2,52F2B195
+P061,VEL PWM,PWM / Motion,MONO,OFF,LAST,Pulse-width and LFO movement basses.,0,0,2,2A05AF61
+P062,MOTION GLIDE,PWM / Motion,MONO,ON,LAST,Pulse-width and LFO movement basses.,0.35,0,2,2C88E63C
+P063,CLOCK WAH,PWM / Motion,MONO,OFF,LAST,Pulse-width and LFO movement basses.,0,0,2,F6765F57
+P064,SHORT PLUCK,Pluck / Sequence,MONO,OFF,LAST,Short envelopes for rhythmic and sequenced lines.,0,0,2,6588CC60
+P065,HARD PLUCK,Pluck / Sequence,MONO,OFF,LAST,Short envelopes for rhythmic and sequenced lines.,0,0,2,87CA46E5
+P066,CLICK BASS,Pluck / Sequence,MONO,OFF,LAST,Short envelopes for rhythmic and sequenced lines.,0,0,2,61AAB7F0
+P067,SEQ BASS,Pluck / Sequence,MONO,OFF,LAST,Short envelopes for rhythmic and sequenced lines.,0,0,2,9ADF8670
+P068,TIGHT PULSE,Pluck / Sequence,MONO,OFF,LAST,Short envelopes for rhythmic and sequenced lines.,0,0,2,7CEA6A29
+P069,PERC SUB,Pluck / Sequence,MONO,OFF,LAST,Short envelopes for rhythmic and sequenced lines.,0,0,2,E9959419
+P070,SNAP SAW,Pluck / Sequence,MONO,OFF,LAST,Short envelopes for rhythmic and sequenced lines.,0,0,2,4ABBFCF0
+P071,FAST ENV,Pluck / Sequence,MONO,OFF,LAST,Short envelopes for rhythmic and sequenced lines.,0,0,2,250621C9
+P072,CLOCK PLUCK,Pluck / Sequence,MONO,OFF,LAST,Short envelopes for rhythmic and sequenced lines.,0,0,2,6A6911A7
+P073,SYNC PUMP,Pluck / Sequence,MONO,OFF,LAST,Short envelopes for rhythmic and sequenced lines.,0,0,2,BD44840C
+P074,DRY STEP,Pluck / Sequence,MONO,OFF,LAST,Short envelopes for rhythmic and sequenced lines.,0,0,2,CA89B2BF
+P075,DELAY STEP,Pluck / Sequence,MONO,OFF,LAST,Short envelopes for rhythmic and sequenced lines.,0,0,2,6A0BCE45
+P076,VEL PLUCK,Pluck / Sequence,MONO,OFF,LAST,Short envelopes for rhythmic and sequenced lines.,0,0,2,217CC311
+P077,AT BITE,Pluck / Sequence,MONO,OFF,LAST,Short envelopes for rhythmic and sequenced lines.,0,0,2,C3DE6367
+P078,GLIDE STEP,Pluck / Sequence,MONO,ON,LAST,Short envelopes for rhythmic and sequenced lines.,0.24,0,2,29E4C62B
+P079,RATCHETISH,Pluck / Sequence,MONO,OFF,LAST,Short envelopes for rhythmic and sequenced lines.,0,0,2,E92275E5
+P080,PARA WIDE,Para,PARA2,OFF,LAST,Paraphonic two-note performance sounds.,0,0,2,7EF9397F
+P081,PARA ROUND,Para,PARA2,OFF,LAST,Paraphonic two-note performance sounds.,0,0,2,EC3DD974
+P082,PARA PULSE,Para,PARA2,OFF,LAST,Paraphonic two-note performance sounds.,0,0,2,EC919C39
+P083,PARA DARK,Para,PARA2,OFF,LAST,Paraphonic two-note performance sounds.,0,0,2,69CA2713
+P084,PARA BRIGHT,Para,PARA2,OFF,LAST,Paraphonic two-note performance sounds.,0,0,2,2E62D74B
+P085,PARA SOFT,Para,PARA2,OFF,LAST,Paraphonic two-note performance sounds.,0,0,2,E8E0D659
+P086,PARA PLUCK,Para,PARA2,OFF,LAST,Paraphonic two-note performance sounds.,0,0,2,4DC6E921
+P087,PARA RESO,Para,PARA2,OFF,LAST,Paraphonic two-note performance sounds.,0,0,2,8F6D1DD1
+P088,PARA GLIDE,Para,PARA2,OFF,LAST,Paraphonic two-note performance sounds.,0.34,0,2,EE274DA4
+P089,PARA MOTION,Para,PARA2,OFF,LAST,Paraphonic two-note performance sounds.,0,0,2,3CE1CEE6
+P090,PARA DUB,Para,PARA2,OFF,LAST,Paraphonic two-note performance sounds.,0,0,2,574753C4
+P091,PARA FLANGE,Para,PARA2,OFF,LAST,Paraphonic two-note performance sounds.,0,0,2,65E46070
+P092,PARA LOW PRI,Para,PARA2,OFF,LOW,Paraphonic two-note performance sounds.,0,0,2,D53D14BA
+P093,PARA HIGH PRI,Para,PARA2,OFF,HIGH,Paraphonic two-note performance sounds.,0,0,2,D5BCE626
+P094,PARA LEGATO,Para,PARA2,ON,LAST,Paraphonic two-note performance sounds.,0.38,0,2,52932249
+P095,PARA PERFORMANCE,Para,PARA2,OFF,LAST,Paraphonic two-note performance sounds.,0,0,2,4FA1F48C
+P096,PING BASS,FX / Space,MONO,OFF,LAST,Delay and flanger focused bass patches.,0,0,2,281BE84C
+P097,DUB BASS,FX / Space,MONO,OFF,LAST,Delay and flanger focused bass patches.,0,0,2,F9235D2B
+P098,SPACE SUB,FX / Space,MONO,OFF,LAST,Delay and flanger focused bass patches.,0,0,2,A571CF03
+P099,FLANGE LOW,FX / Space,MONO,OFF,LAST,Delay and flanger focused bass patches.,0,0,2,18D5D2FA
+P100,JET BASS,FX / Space,MONO,OFF,LAST,Delay and flanger focused bass patches.,0,0,2,353AF03D
+P101,WIDE FLANGE,FX / Space,MONO,OFF,LAST,Delay and flanger focused bass patches.,0,0,2,CD15D803
+P102,DARK ECHO,FX / Space,MONO,OFF,LAST,Delay and flanger focused bass patches.,0,0,2,E4F21F58
+P103,BRIGHT ECHO,FX / Space,MONO,OFF,LAST,Delay and flanger focused bass patches.,0,0,2,95D62D06
+P104,DELAY PULSE,FX / Space,MONO,OFF,LAST,Delay and flanger focused bass patches.,0,0,2,8D9DC2D6
+P105,ECHO GLIDE,FX / Space,MONO,ON,LAST,Delay and flanger focused bass patches.,0.4,0,2,55F7A05A
+P106,NEG FLANGE,FX / Space,MONO,OFF,LAST,Delay and flanger focused bass patches.,0,0,2,CA2F8483
+P107,CHORUSED BASS,FX / Space,MONO,OFF,LAST,Delay and flanger focused bass patches.,0,0,2,0C3179A6
+P108,TAPEY LOW,FX / Space,MONO,OFF,LAST,Delay and flanger focused bass patches.,0,0,2,A054BE5D
+P109,AMBIENT BASS,FX / Space,MONO,OFF,LAST,Delay and flanger focused bass patches.,0,0,2,2215201B
+P110,SYNC ECHO,FX / Space,MONO,OFF,LAST,Delay and flanger focused bass patches.,0,0,2,2E5F6610
+P111,SPACE MOTION,FX / Space,MONO,OFF,LAST,Delay and flanger focused bass patches.,0,0,2,C9B5D815
+P112,NEG ENV,Experimental / Performance,MONO,OFF,LAST,Expressive and unusual modulation/performance sounds.,0,0,2,932D503F
+P113,REVERSE WAH,Experimental / Performance,MONO,OFF,LAST,Expressive and unusual modulation/performance sounds.,0,0,2,2DB43E86
+P114,AT DRIVE,Experimental / Performance,MONO,OFF,LAST,Expressive and unusual modulation/performance sounds.,0,0,2,E56C3FAF
+P115,AT RESO,Experimental / Performance,MONO,OFF,LAST,Expressive and unusual modulation/performance sounds.,0,0,2,FAD5104B
+P116,VEL DRIVE,Experimental / Performance,MONO,OFF,LAST,Expressive and unusual modulation/performance sounds.,0,0,2,F33FC20F
+P117,VEL CUTOFF,Experimental / Performance,MONO,OFF,LAST,Expressive and unusual modulation/performance sounds.,0,0,2,45FDED1B
+P118,LOW PRIORITY,Experimental / Performance,MONO,ON,LOW,Expressive and unusual modulation/performance sounds.,0.2,0,2,CA6E4559
+P119,HIGH PRIORITY,Experimental / Performance,MONO,ON,HIGH,Expressive and unusual modulation/performance sounds.,0,0,2,3AEAB306
+P120,HARD TOUCH,Experimental / Performance,MONO,OFF,LAST,Expressive and unusual modulation/performance sounds.,0,0,2,4552BEEC
+P121,SOFT TOUCH,Experimental / Performance,MONO,OFF,LAST,Expressive and unusual modulation/performance sounds.,0,0,2,1E4EAD0B
+P122,BIPOLAR MOTION,Experimental / Performance,MONO,OFF,LAST,Expressive and unusual modulation/performance sounds.,0,0,2,0C2B768A
+P123,RESONANT DRONE,Experimental / Performance,MONO,OFF,LAST,Expressive and unusual modulation/performance sounds.,0,0,2,375FE81E
+P124,GLIDE EXTREME,Experimental / Performance,MONO,OFF,LAST,Expressive and unusual modulation/performance sounds.,0.92,0,2,2B38D226
+P125,WILD PWM,Experimental / Performance,MONO,OFF,LAST,Expressive and unusual modulation/performance sounds.,0,0,2,EBE7ACA6
+P126,DARK EXPERIMENT,Experimental / Performance,MONO,OFF,LAST,Expressive and unusual modulation/performance sounds.,0,0,2,D16D8CC0
+P127,MIOSAURUS INIT,Experimental / Performance,MONO,OFF,LAST,Expressive and unusual modulation/performance sounds.,0,0,2,0CF15FA8

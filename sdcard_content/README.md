@@ -1,0 +1,3 @@
+# Factory SD library — V1.0.0
+
+Download [RTAL_MIOSAURUS_SD_CARD_V1_0_0.zip](RTAL_MIOSAURUS_SD_CARD_V1_0_0.zip), extract and copy the `RTAL_MIOSAURUS` directory to the card root. Back up existing files before overwriting. The archive contains 128 V2 presets, P000–P127, 256 bytes each. Program Change numbers are zero-based. No `MIDI_CFG.bin`, `MIDI_LEARN.bin` or `LAST_SLOT.bin` is included. Keep existing user settings if desired; the firmware creates settings as needed. [List](PRESET_LIST.csv) · [Validation](../validation/PRESET_VALIDATION.md). Reverb starts at zero in every migrated patch; musical retuning is not part of this release.

@@ -1,190 +1,191 @@
 # RTAL MioSaurus Synthesizer
 
+[English](README.md) | [Deutsch](README_DE.md)
+
+**RealTimeAudioLab · RTAL-EAI-016 · Firmware V1.0.0 FINAL**
+
+![MioSaurus](docs/images/00_MIOSAURUS_HERO.jpg)
+
+Standalone mono and two-note paraphonic virtual-analog synthesizer on ESP32-S3, combining subtractive synthesis, touchscreen control and native USB MIDI input.
+
+> [!IMPORTANT]
+> FIX1 is a repository revision. Renewed static inspection found two unresolved DSP issues (PARA2 pitch targets and global LFO timing). See [Known Issues](validation/KNOWN_ISSUES.md); firmware is unchanged.
+
+## Sound demo
+
 https://github.com/user-attachments/assets/e4182e42-5c0f-431b-ac0a-019e10d87a53
-
-**Firmware V1.0.0**
-
-> Mono / two-note paraphonic ESP32-S3 touch synthesizer with 128-step morphing, resonant filter, MIDI Learn, 128 SD presets and additive stereo FX returns.
-
-## Quick Start
-
-1. Connect I2S DAC, MIDI and SD card.
-2. Power on and wait for the splash screen.
-3. Set MIDI to OMNI or CH01..16.
-4. Load P000 and play a note.
-5. Enable modulation and FX gradually.
 
 ## Highlights
 
-| Area | Current implementation |
+| Area | Implementation |
 |---|---|
-| Audio | 32,000 Hz, 256 frames, 8.0 ms block budget, stereo I2S |
-| Synthesis | 2 main oscillators + sub; 128-step SAW-SQR morph |
-| Play modes | MONO and 2-note paraphonic PARA2, Legato, LAST/LOW/HIGH priority |
-| Filter | Resonant 4-stage filter, drive, envelope, key tracking, velocity |
-| Modulation | Triangle LFO, PWM, filter LFO, velocity, channel aftertouch, modwheel, pitch bend |
-| Effects | Additive stereo returns: flanger, ping-pong delay, light reverb |
-| Presets | 128 slots P000-P127, V1/V2 compatibility, CRC32, backup/recovery |
-| MIDI | DIN UART + native USB MIDI, PC, CC, clock, learn, B0/B1 |
-| GUI | JC4827W543, 480x272 touch, NV3041A + GT911 |
+| DSP | 32 kHz, 256 frames, 8 ms block budget, stereo I²S |
+| OSC | 2 main oscillators + SUB; PolyBLEP; SAW ↔ SQR morph (128 steps), PW/PWM |
+| Performance | MONO / PARA2, LEGATO, LAST / LOW / HIGH, GLIDE OFF / ms / s (3 s max) |
+| Filter | 4-stage resonant cascade, nonlinear drive, key tracking, filter ADSR |
+| Amp | ADSR, velocity, master |
+| MOD | Triangle LFO FREE/SYNC, PWM, filter LFO, velocity/aftertouch routing, pitch bend, CC1 |
+| FX | Stereo flanger, ping-pong delay, four-line FDN reverb, additive returns |
+| MIDI | DIN RX, USB MIDI Device input, channel 1–16/OMNI, B0/B1 Learn, PC, clock |
+| Presets | 128 named slots P000–P127, V1 reader / V2 writer, payload CRC32, async SD |
+| GUI | JC4827W543 480 × 272 capacitive touch, NV3041A / GT911 |
 
-## Architecture
+## Quick start
+
+1. Connect the DAC and MIDI circuitry according to the [schematic](schematic/Schaltplan_MioSaurus_V1.0.1.pdf); start with low listening volume.
+2. Extract the [factory SD ZIP](sdcard_content/RTAL_MIOSAURUS_SD_CARD_V1_0_0.zip) and copy `RTAL_MIOSAURUS` to the card root. Back up existing patches first.
+3. Power on, wait for the splash, and set the receive channel in MIDI (default CH1; OMNI optional).
+4. Select P000 and press LOAD; play a note. With no valid preset the INIT sound remains playable; saving requires SD.
+5. Shape OSC, FILTER, F-ENV and A-ENV, then add MOD and FX.
+
+## Signal flow and realtime architecture
 
 ![Signal flow](docs/images/12_SIGNAL_FLOW_V3.png)
 
 ![Realtime architecture](docs/images/15_REALTIME_CORE_MAP.png)
 
-## User Interface
+MONO selects a target note by priority. PARA2 is intended to assign up to two notes to the main oscillators while sharing the filter and envelopes. GLIDE displays nominal settling time (99.9% frequency convergence): OFF or approximately 3 ms to 3 s. CC78 and stored values remain normalized. The first note after silence starts without glide.
 
-### MAIN
+The three effect returns are added to the dry signal; reverb also receives 0.18 × (delay L + delay R). MASTER precedes the effects; existing tails may persist. High returns can increase output saturation.
+
+## Touch interface
+
+### MAIN — Mixer / filter / master
+
 ![MAIN](docs/images/01_MAIN.jpg)
 
-### OSC / Morph
-![OSC / Morph](docs/images/02_OSC_MORPH.jpg)
+### OSC — SAW–SQR, PW, PWM
 
-### FILTER
+![OSC](docs/images/02_OSC_MORPH.jpg)
+
+### FILTER — Cutoff, resonance, drive
+
 ![FILTER](docs/images/03_FILTER.jpg)
 
-### MOD / LFO
-![MOD / LFO](docs/images/06_MOD_LFO.jpg)
+### F-ENV — Filter ADSR
 
-### FLANGER
+![F-ENV](docs/images/04_FILTER_ENV.jpg)
+
+### A-ENV — Amp ADSR / Glide
+
+![A-ENV](docs/images/05_AMP_ENV.jpg)
+
+### MOD — LFO, clock, modulation
+
+![MOD](docs/images/06_MOD_LFO.jpg)
+
+### FLANGER — Additive return
+
 ![FLANGER](docs/images/07_FX_FLANGER.jpg)
 
-### DELAY
+### DELAY — Ping-pong / sync
+
 ![DELAY](docs/images/08_FX_DELAY.jpg)
 
-### REVERB
+### REVERB — Size, decay, damp
+
 ![REVERB](docs/images/09_FX_REVERB.jpg)
 
-## Modulation
+### MIDI — Learn and channel
+
+![MIDI](docs/images/10_MIDI_LEARN.jpg)
+
+### PRESETS — Browse / LOAD / SAVE / AS
+
+![PRESETS](docs/images/11_PRESET_MANAGER.jpg)
+
+> Some GUI photographs are from development builds; V1.0.0 displays GLIDE as time.
+
+## Modulation and MIDI
 
 ![Modulation map](docs/images/13_MODULATION_MAP.png)
 
-- Triangle LFO: FREE or MIDI-clock SYNC.
-- Modwheel CC1 increases LFO->filter depth; no pitch vibrato.
-- Velocity and channel aftertouch have selectable destinations.
-- Pitch bend affects OSC1, OSC2 and SUB globally.
+CC1 adds up to 0.5 to the signed LFO-to-filter depth (clamped to −1…+1). Even with LFO→FLT at zero, the wheel introduces filter motion. No vibrato or direct PWM control. PWM, velocity and channel aftertouch are configured separately.
 
-## Presets
+| CC | Function |
+|---:|---|
+| 1 | Modwheel |
+| 32 = 0 | B0 (31 synth parameters) |
+| 32 = 1 | B1 (17 FX + 8 performance targets) |
+| 32 = 2–127 | Ignored |
+| 120 / 123 | Panic |
+
+These four CC numbers are reserved from Learn. Mappings persist separately per bank. DIN and USB share receive-channel and bank logic. USB Host, active MIDI message output and dedicated CC64 sustain are not implemented in V1.0.0.
+
+[CC Reference PDF](docs/RTAL_MIOSAURUS_MIDI_CC_Reference.pdf) · [Excel](docs/RTAL_MIOSAURUS_MIDI_CC_Reference.xlsx) · [CSV](docs/RTAL_MIOSAURUS_MIDI_CC_Reference.csv)
+
+## Factory library
 
 ![Preset lifecycle](docs/images/14_PRESET_LIFECYCLE.png)
 
-128 Slots P000-P127. Async SD read, request-ID, 45-ms Program-Change-Coalescing, CRC32, tmp/bak recovery and V1/V2 compatibility.
+| Slots | Category | Count |
+|---|---|---:|
+| P000–P015 | Deep / Sub | 16 |
+| P016–P031 | Classic Analog | 16 |
+| P032–P047 | Acid / Resonant | 16 |
+| P048–P063 | PWM / Motion | 16 |
+| P064–P079 | Pluck / Sequence | 16 |
+| P080–P095 | Para | 16 |
+| P096–P111 | FX / Space | 16 |
+| P112–P127 | Experimental / Performance | 16 |
 
-## MIDI / CC Banks
+All 128 presets were migrated losslessly to V2. Original 44 parameters and performance data are byte-identical; four reverb defaults were added (VOL 0, SIZE 45%, DECAY 42%, DAMP 50%). No musical retuning was applied. PC 0–127 directly addresses P000–P127; the last PC of a burst is loaded after 45 ms of quiet. LOAD applies the target, SAVE writes the loaded slot, AS writes the selected target.
 
-![MIDI Learn](docs/images/10_MIDI_LEARN.jpg)
+[SD ZIP](sdcard_content/RTAL_MIOSAURUS_SD_CARD_V1_0_0.zip) · [Preset list](sdcard_content/PRESET_LIST.csv) · [Validation](validation/PRESET_VALIDATION.md)
 
-```text
-CC32 = 0 -> B0
-CC32 = 1 -> B1
-CC32 = 2 -> intentionally unused / ignored
-```
+## Hardware and installation
 
-Reserved CCs: **1, 32, 120, 123**.
+| Board front | Board rear |
+|---|---|
+| ![Front](images/hardware/JC4827W543_Front.jpg) | ![Rear](images/hardware/JC4827W543_Rear.jpg) |
+| ![RSTI modification](images/hardware/JC4827W543_GPIO5_RSTI_Mod.jpg) | ![GPIO expansion photograph](images/hardware/JC4827W543_GPIO_Expansion_Mod.jpg) |
+
+JC4827W543 with NV3041A QSPI LCD, GT911 and microSD. External I²S DAC and proper MIDI input circuitry required. The development board has a GPIO5→220 Ω→RSTI modification (R10/C35 junction; R25 removed). GPIO5 is open-drain LOW for 50 ms, followed by 150 ms release delay. R10/C35 remain fitted. The GPIO expansion photograph documents the development board, not a required multi-controller feature of MioSaurus V1.0.0. Verify PCB revision and nets, disconnect power before soldering; do not connect directly to DIN or RS-232 voltages.
+
+| Interface | GPIO / configuration |
+|---|---|
+| I²S | BCLK 16 / LRCK 15 / DOUT 7 |
+| DIN MIDI UART1 | RX 17 / TX 18 (initialized; no active output implementation) |
+| SD SPI | SCK 12 / MISO 13 / MOSI 11 / CS 10; 8 MHz |
+| GT911 | SDA 8 / SCL 4 / INT 3 / RESET 38 |
+| LCD QSPI | CS 45 / SCK 47 / D0 21 / D1 48 / D2 40 / D3 39 / BL 1; 32 MHz |
+| LCD RSTI | GPIO5 (modified board, enabled by default) |
+
+[Pin definitions](firmware/RTAL_MIOSAURUS_V1_0_0_FINAL/PINS_JC4827W543.h) · [Schematic and limitations](schematic/README.md)
+
+### Arduino build
+
+| Setting | Recommended target configuration |
+|---|---|
+| Arduino IDE | 2.3.10 |
+| Arduino-ESP32 | 3.3.11 |
+| Board | ESP32S3 Dev Module |
+| CPU | 240 MHz |
+| Flash | 4 MB (32 Mbit), QIO |
+| PSRAM | 8 MB, OPI |
+| Partition | Huge APP (3 MB, no OTA) |
+| USB Mode | USB-OTG (TinyUSB) |
+| Libraries | LVGL 8.4.x, Arduino_GFX_Library, TAMC_GT911 |
+| Upload speed | 921600, reduce if unreliable |
+
+This is the intended RTAL platform profile; confirm actual flash/PSRAM fitted before flashing. An independent rebuild with these exact versions was not performed. Open the sketch inside its matching directory, keep sibling `.cpp` / `.h` files together, and configure LVGL with the supplied `lv_conf.h`. Record actual library versions for reproducibility. No ready-to-flash BIN is included.
+
+[Arduino sketch](firmware/RTAL_MIOSAURUS_V1_0_0_FINAL/RTAL_MIOSAURUS_V1_0_0_FINAL.ino) · [Firmware guide](firmware/README.md)
 
 ## Performance
 
-| Test | A avg | A max | over8 | CTRL max | i2s / short |
-|---|---:|---:|---:|---:|---:|
-| FIX2 steady | 4.9-5.5 ms | ~27 ms historical | 3-5 | 531 us | 0 / 0 |
-| V0.14A Morph | 6.0-6.2 ms | 28.45 ms historical | 1-2 | 519 us | 0 / 0 |
-| V0.14B Reverb | ~6.72 ms | 8.117 ms | 1 | 446 us | 0 / 0 |
+| Historical development test | A avg | A max | i2s / short |
+|---|---:|---:|---:|
+| V0.13C FIX2 | 4.9–5.5 ms | ~27 ms cumulative | 0 / 0 |
+| V0.14A Morph | 6.0–6.2 ms | 28.45 ms cumulative | 0 / 0 |
+| V0.14B Reverb | ~6.72 ms | 8.117 ms | 0 / 0 |
 
-## JC4827W543 — ESP32-S3 touchscreen board and RTAL hardware modifications
+Historical development readings, not a FINAL benchmark. The calculated block budget is 8 ms; peaks above it occurred. Zero I²S write errors do not establish deadline compliance. Firmware serial logging and the periodic validation task are disabled; internal counters remain active.
 
-The **Guition JC4827W543** is the compact MAIN platform used by RTAL SYNTECH. It combines an ESP32-S3 with a **480 × 272 NV3041A QSPI LCD**, **GT911 capacitive touchscreen**, microSD connectivity and interfaces for the external I²S audio and MIDI circuitry. For SYNTECH, the board is more than a display: it runs the touch interface, MIDI processing and real-time synthesizer engine.
+## Documentation / downloads
 
-### Board photographs and modification gallery
-
-The following image paths are **placeholders for original photographs** of the actual modified board; no board photographs were supplied with this README update. Add the images to the repository under `images/hardware/` to display them on GitHub.
-
-| Board overview — front | Board overview — rear |
-|:--:|:--:|
-| ![JC4827W543 front — add original photograph](images/hardware/JC4827W543_Front.jpg) | ![JC4827W543 rear — add original photograph](images/hardware/JC4827W543_Rear.jpg) |
-| **480 × 272 touchscreen and MAIN module** | **PCB and hardware modification locations** |
-
-| Display reset modification | GPIO expansion modification |
-|:--:|:--:|
-| ![GPIO5 to RSTI at R10/C35 — add annotated photograph](images/hardware/JC4827W543_GPIO5_RSTI_Mod.jpg) | ![Removed R20–R23 and R25 — add annotated photograph](images/hardware/JC4827W543_GPIO_Expansion_Mod.jpg) |
-| **220 Ω from GPIO5 to RSTI** | **R20–R23 and R25 removed** |
-
-### Why the board was modified
-
-During development, the NV3041A display occasionally failed to initialize correctly after power-up or a microcontroller restart. Symptoms included an incomplete image or a persistent cross on the screen, while the synthesizer's other functions could still run. Software-only initialization changes did not reliably eliminate the issue. The display RESET line originally relied on its passive power-on RC network, which does not provide a firmware-controlled reset pulse whenever the ESP32-S3 restarts.
-
-The modifications serve **two distinct purposes**: (1) provide the display controller with an explicit, repeatable reset sequence, and (2) reserve additional ESP32-S3 GPIO resources for the planned multi-controller SYNTECH V2.0 architecture.
-
-### Modification 1 — firmware-controlled NV3041A reset (GPIO5)
-
-**Implemented hardware change:** A **220 Ω series resistor** was connected from **ESP32-S3 GPIO5** to **RSTI**, specifically the PCB node where **R10 and C35 meet**. **R25 was removed** to free GPIO5 for this dedicated function. The existing reset-network components **R10 and C35 remain fitted**.
-
-```text
-ESP32-S3 GPIO5 ---- 220 Ω ----+---- RSTI (NV3041A display reset)
-                              |
-                              +---- R10 ---- 3.3 V
-                              |
-                              +---- C35 ---- GND
-
-R25: removed to release GPIO5 for the display-reset function.
-```
-
-**Engineering rationale:** The original R10/C35 network generates a passive reset behavior associated with power-up, but it cannot guarantee a fresh reset of the display controller on every software restart or under all power sequencing conditions. With GPIO5 connected to RSTI, the firmware can deliberately assert the NV3041A's **active-low reset** before initializing its QSPI interface. The **220 Ω resistor** limits transient current and provides some isolation when the reset capacitor is discharged; it is **not** a voltage-level converter. The existing pull-up and capacitor are retained, so RSTI returns to its inactive high state when the GPIO is released.
-
-The FIX5 implementation drives GPIO5 as **open-drain**: hold **LOW for 50 ms**, release the line, then wait **150 ms** before calling the NV3041A initialization routine. Open-drain operation avoids actively driving the reset node high against the existing RC circuit. The GPIO5/RSTI connection was installed and **the developer confirmed that SYNTECH operates with this modification**; a statistically significant cold-start reliability test has not yet been documented.
-
-> [!IMPORTANT]
-> **RSTI is the display-controller reset node, not the ESP32-S3 EN/reset pin.** The solder point is the junction of **R10 and C35**. Disconnect all power before soldering and verify the pad, resistor value and absence of shorts against the actual PCB revision. Removing R25 changes the board's original circuitry; the original function of R25 must be checked against the corresponding board schematic before applying this modification to another revision.
-
-### Modification 2 — additional GPIO availability (R20, R21, R22, R23)
-
-**Implemented hardware change:** **R20, R21, R22 and R23 were removed** to make additional GPIO connections available for project-specific expansion. These are board-level modifications, not firmware settings. The precise original functions and net assignments of these four components must be confirmed against the schematic for the specific PCB revision; their removal should not be assumed safe on an unmodified board of another revision.
-
-The primary intended use is the planned **RTAL SYNTECH V2.0.0 multi-ESP32-S3 architecture**. In particular, **GPIO41 and GPIO42** are reserved as a **UART TX/RX pair** for communication with additional ESP32-S3 modules. The final direction, peripheral assignment, physical wiring and protocol are subject to V2.0 integration tests; a proposed mapping is **GPIO41 → MAIN TX** and **GPIO42 → MAIN RX**.
-
-```text
-              RTAL SYNTECH V2.0 — planned UART link
-
-    JC4827W543 MAIN                         ESP32-S3 expansion module
-    GPIO41  (UART TX) --------------------> UART RX
-    GPIO42  (UART RX) <-------------------- UART TX
-    GND                -------------------- GND
-
-    Logic levels: 3.3 V; no direct connection to RS-232 voltage levels.
-```
-
-This gives the MAIN controller a dedicated channel for low-latency **control messages, note events, parameter updates and status/diagnostic information** while leaving audio DSP on the respective modules. **The UART link is a development plan, not a validated V2.0 feature.** If the future architecture requires simultaneous connections to multiple modules, separate UART resources or a suitably designed shared communication topology must be defined; GPIO41/42 alone are one TX/RX pair.
-
-### Modification summary and validation status
-
-| PCB component / signal | RTAL modification | Purpose | Status |
-|:--|:--|:--|:--|
-| **GPIO5 → 220 Ω → RSTI** | Added wire and series resistor at **R10/C35 junction** | Controlled NV3041A reset | **Installed; SYNTECH operation confirmed** |
-| **R25** | Removed | Release GPIO5 for reset control | **Installed modification** |
-| **R10 / C35** | Retained | Existing display-reset pull-up / timing network | **Retained** |
-| **R20, R21, R22, R23** | Removed | Expose additional GPIO resources | **Reported hardware modification** |
-| **GPIO41 / GPIO42** | Reserved for UART TX / RX | Future MAIN-to-expansion-module link | **Planned for V2.0; not yet validated** |
-
-> [!NOTE]
-> These modifications document the **RTAL development board**, not a general manufacturer-recommended modification procedure. Hardware revisions, solder points and resistor functions must be verified against the actual JC4827W543 PCB before reproducing the work.
-
-
-## Build & installation
-
-**Required hardware:** Guition JC4827W543 ESP32-S3 display board (NV3041A QSPI, GT911 touchscreen), microSD card, external I²S-compatible DAC/audio output stage and optionally a DIN-MIDI interface with proper electrical circuitry. Firmware pin constants include **I²S BCLK GPIO16, LRCK GPIO15, DOUT GPIO7**, **DIN MIDI RX GPIO17, TX GPIO18**, and SD SPI **SCK GPIO12, MISO GPIO13, MOSI GPIO11, CS GPIO10**. See [`PINS_JC4827W543.h`](firmware/RTAL_SYNTECH_V1_0_0_FINAL/PINS_JC4827W543.h) for display and touch wiring.
-
-1. Prepare **Arduino IDE 2.3.10**, **Arduino-ESP32 core 3.3.11** and **LVGL 8.4.x**, the firmware's documented development baseline. Use a compatible ESP32-S3 board profile with the board's 16 MB flash / 8 MB PSRAM configuration. The firmware requires **USB Mode → USB-OTG (TinyUSB)** because it uses USB MIDI.
-2. Open [`RTAL_SYNTECH_V1_0_0_FINAL.ino`](firmware/RTAL_SYNTECH_V1_0_0_FINAL/RTAL_SYNTECH_V1_0_0_FINAL.ino) **inside its directory**, keeping sibling `.cpp`, `.c` and `.h` files in place. Refer to the supplied `lv_conf.h` for the intended LVGL setup.
-3. Prepare a microSD card with the directory `/RTAL_SYNTECH/PRESETS/` and compatible, existing `P000.rtal` … `P127.rtal` version-2 preset files. **No complete preset bank is bundled in this release.** The firmware does not synthesize a replacement factory bank and will not reach normal playback without at least one valid preset.
-4. Wire the DAC and MIDI safely, compile and flash with the intended hardware. Take an existing SD preset backup before saving patches or changing firmware.
-
-> [!CAUTION]
-> This package contains source code but **no independently verified ready-to-flash `.bin`** and **no complete factory preset distribution**. Building and flashing are the user's responsibility. A final reproducible binary build and clean-device acceptance test are still recommended before marking the GitHub release as fully deployment-ready.
-
-## Documentation
-
-- [German manual](docs/RTAL_MIOSAURUS_Handbuch_DE.pdf)
-- [English manual](docs/RTAL_MIOSAURUS_Manual_EN.pdf)
-
-
+- [German manual](docs/RTAL_MIOSAURUS_Handbuch_DE.pdf) · [English manual](docs/RTAL_MIOSAURUS_Manual_EN.pdf)
+- [DSP architecture DE](docs/RTAL_MIOSAURUS_DSP_Architecture_DE.pdf) · [DSP architecture EN](docs/RTAL_MIOSAURUS_DSP_Architecture_EN.pdf)
+- [MIDI CC reference](docs/RTAL_MIOSAURUS_MIDI_CC_Reference.pdf) · [Factory SD ZIP](sdcard_content/RTAL_MIOSAURUS_SD_CARD_V1_0_0.zip)
+- [Release notes](RELEASE_NOTES.md) · [Changelog](CHANGELOG.md) · [Validation](validation/README.md)
+- [License](LICENSE) · [Credits and third-party notices](THIRD_PARTY_NOTICES.md)
